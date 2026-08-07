@@ -146,6 +146,25 @@ journalctl -u sitecrm -f
 ## Снести
 
 ```sh
+curl -fsSL https://raw.githubusercontent.com/sitecrm/release/main/uninstall.sh | sudo sh
+```
+
+Скрипт показывает, что уйдёт, и ждёт подтверждения. Уходит всё: служба, папка
+кабинета вместе с базой, вложениями и сертификатом, пользователь `sitecrm`.
+Папку берёт из юнита, так что перенесённый кабинет тоже находит.
+
+**Сначала заберите архив** — [Настройки → Выгрузка кабинета](backup.md). После
+сноса восстанавливать будет не из чего.
+
+Не спрашивать (ansible):
+
+```sh
+curl -fsSL .../uninstall.sh | sudo SITECRM_YES=1 sh
+```
+
+То же руками:
+
+```sh
 sudo systemctl disable --now sitecrm
 sudo rm /etc/systemd/system/sitecrm.service
 sudo systemctl daemon-reload
@@ -153,5 +172,6 @@ sudo rm -rf /opt/sitecrm          # вместе с базой и вложени
 sudo userdel sitecrm
 ```
 
-Перед последними двумя строками имеет смысл забрать архив кабинета —
-[как](backup.md).
+Ни в том, ни в другом случае не трогается то, чего кабинет не ставил: конфиг
+nginx, сертификаты в `/etc/letsencrypt`, правила фаервола, копии базы из cron.
+Их убирают отдельно.
