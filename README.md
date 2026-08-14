@@ -97,8 +97,7 @@ CRM входят в цену.
 ## Этот репозиторий
 
 Здесь документация и собранные файлы в
-[релизах](https://github.com/sitecrm/release/releases). Исходный код
-закрыт.
+[релизах](https://github.com/sitecrm/release/releases). Исходный код закрыт в коммерческих целях и в целях безопасности.
 
 Нашли ошибку или нужна функция —
 [issues](https://github.com/sitecrm/release/issues).
